@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная - Red Zone</title>
+    <!-- Подключаем файл со стилями -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- КОНТЕЙНЕР ДЛЯ ФОНОВОЙ АНИМАЦИИ -->
+    <div id="particles-js"></div>
+
+    <!-- ЭКРАН ЗАГРУЗКИ (PRELOADER) -->
+    <div id="preloader">
+        <div class="watermark">
+            <span class="brand-top">ARGEROVV x Metadon</span>
+            <span class="brand-divider"></span>
+            <span class="brand-bottom">SiteX red zone 2025</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- БЛОК ПОИСКА -->
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Поиск игр по названию...">
+        </div>
+
+        <h1 class="main-title">Новые Релизы</h1>
+
+        <!-- Сюда JavaScript будет добавлять карточки игр -->
+        <div id="game-gallery" class="game-gallery"></div>
+    </div>
+
+    <!-- 
+      ВСПЛЫВАЮЩЕЕ ОКНО (МОДАЛ)
+    -->
+    <div id="game-modal" class="modal-backdrop hidden">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-body">
+                <div class="modal-poster">
+                    <img id="modal-img" src="" alt="Постер игры">
+                </div>
+                <div class="modal-info">
+                    <h1 id="modal-title"></h1>
+                    <div id="modal-tags" class="game-tags"></div>
+                    <div class="game-stats">
+                        <span id="modal-views"></span>
+                        <div id="modal-rating" class="star-rating"></div>
+                    </div>
+                    <p id="modal-description"></p>
+
+                    <!-- !!! ОБНОВЛЕННЫЙ ЗНАЧОК БЕЗОПАСНОСТИ !!! -->
+                    <div class="security-badge">
+                        <!-- !!! ЭМОДЗИ ЗАМЕНЕН НА SVG-ИКОНКУ !!! -->
+                        <span class="shield-svg-icon"></span>
+                        <span>Безопасно</span>
+                    </div>
+
+                    <a id="modal-download" href="#" class="download-button" download>Скачать (.torrent)</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключаем библиотеку для анимации -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+    <!-- Подключаем наш основной файл со скриптами -->
+    <script src="script.js"></script>
+</body>
+</html>

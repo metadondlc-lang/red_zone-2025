@@ -1,0 +1,298 @@
+/* --- Базовые стили --- */
+body {
+    margin: 0;
+    background-color: #121212;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='rgba(255,255,255,0.03)' font-family='Arial, sans-serif' font-weight='bold' text-anchor='middle' dominant-baseline='middle' transform='rotate(-30, 200, 100)'%3EARGEROVV x Metadon%3C/text%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-attachment: fixed;
+}
+body.modal-open {
+    overflow: hidden;
+}
+
+/* --- СТИЛИ ДЛЯ ФОНОВОЙ АНИМАЦИИ --- */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* --- СТИЛИ ДЛЯ ЭКРАНА ЗАГРУЗКИ --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+#preloader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+.watermark {
+    text-align: center;
+    color: #fff;
+    font-family: 'Consolas', 'Courier New', monospace;
+    opacity: 0;
+    animation: fadeIn 1.5s forwards;
+}
+.watermark .brand-top {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #ff0000;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+    letter-spacing: 2px;
+}
+.watermark .brand-divider {
+    display: block;
+    width: 0;
+    height: 2px;
+    background-color: #fff;
+    margin: 15px auto;
+    animation: expandLine 1s forwards 0.5s;
+}
+.watermark .brand-bottom {
+    font-size: 1.2em;
+    color: #ccc;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes expandLine { to { width: 100%; } }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- СТИЛИ ДЛЯ ПОИСКА --- */
+.search-container {
+    margin-bottom: 40px;
+}
+#search-input {
+    width: 100%;
+    padding: 15px 20px;
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1.1em;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+#search-input:focus {
+    outline: none;
+    border-color: #ff0000;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+}
+#search-input::placeholder { color: #777; }
+
+.main-title {
+    text-align: center;
+    color: #ff0000;
+    margin-bottom: 40px;
+    font-size: 2.5em;
+    text-transform: uppercase;
+}
+
+/* --- Сетка для карточек игр --- */
+.game-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.game-card {
+    text-decoration: none;
+    color: #fff;
+    background-color: #1e1e1e;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid #333;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(255, 0, 0, 0.6);
+}
+
+.game-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+.game-title {
+    padding: 20px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/* --- СТИЛИ ДЛЯ ВСПЛЫВАЮЩЕГО ОКНА (МОДАЛА) --- */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+.modal-backdrop.hidden {
+    display: none;
+}
+
+.modal-content {
+    background-color: #1a1a1a;
+    border-radius: 15px;
+    max-width: 1000px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    border: 1px solid #333;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 2.5em;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.modal-close:hover { color: #fff; }
+
+.modal-body {
+    padding: 40px;
+    display: flex;
+    gap: 40px;
+}
+
+.modal-poster img {
+    width: 300px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7);
+}
+
+.modal-info { flex: 1; }
+.modal-info h1 {
+    color: #ffffff;
+    font-size: 3.5em;
+    margin: 0 0 15px;
+}
+
+.game-tags {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.tag {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.9em;
+}
+
+.game-stats {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 25px;
+    font-size: 1.1em;
+    align-items: center;
+}
+.star-rating { color: #ffc700; }
+#modal-description {
+    line-height: 1.7;
+    color: #cccccc;
+    font-size: 1.05em;
+    margin-bottom: 30px;
+}
+
+/* --- ОБНОВЛЕННЫЕ СТИЛИ ДЛЯ ЗНАЧКА БЕЗОПАСНОСТИ В КРАСНОМ СТИЛЕ --- */
+.security-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* Расстояние между иконкой и текстом */
+    background-color: rgba(255, 0, 0, 0.1);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    color: #ff0000;
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    font-weight: bold;
+    font-size: 1em;
+    user-select: none;
+}
+
+.shield-svg-icon {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background-color: #ff0000;
+    /* --- ВЕСЬ КОД ИКОНКИ ЩИТА С ГАЛОЧКОЙ НАХОДИТСЯ ЗДЕСЬ --- */
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L2 6.4V14.5C2 19.5 6.5 24 12 24S22 19.5 22 14.5V6.4L12 2ZM10.5 17L6 12.5L7.4 11.1L10.5 14.2L16.6 8.1L18 9.5L10.5 17Z' fill='currentColor'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L2 6.4V14.5C2 19.5 6.5 24 12 24S22 19.5 22 14.5V6.4L12 2ZM10.5 17L6 12.5L7.4 11.1L10.5 14.2L16.6 8.1L18 9.5L10.5 17Z' fill='currentColor'/%3E%3C/svg%3E");
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+.download-button {
+    display: inline-block;
+    background-color: #ff0000;
+    color: #fff;
+    padding: 18px 40px;
+    font-size: 1.3em;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.2s, transform 0.2s;
+    box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+}
+.download-button:hover {
+    background-color: #cc0000;
+    transform: scale(1.05);
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 820px) {
+    .modal-body {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 25px;
+    }
+    .modal-info h1 { font-size: 2.8em; }
+    .game-tags, .game-stats { justify-content: center; }
+}
+
+@media (max-width: 768px) {
+    .game-gallery { grid-template-columns: 1fr 1fr; gap: 15px; }
+    .game-card img { height: 250px; }
+    .game-title { padding: 15px 10px; font-size: 1em; }
+}
